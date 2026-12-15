@@ -53,6 +53,31 @@
 
       <article class="project">
         <div class="project-meta">
+          <h3>Fault-Tolerant Event Processing System</h3>
+          <p class="when">December 2026</p>
+          <p class="stack">Java, Spring Boot, MySQL, Redis Streams, Docker, k6</p>
+        </div>
+        <div class="project-body">
+          <p>An event service that does not lose or duplicate events, even when processing fails or the database goes down.</p>
+          <ol class="flow" aria-label="Pipeline">
+            <li>API</li>
+            <li>MySQL and outbox</li>
+            <li>Redis Stream</li>
+            <li>Worker</li>
+          </ol>
+          <ul class="points">
+            <li>Transactional outbox: the event and its outbox row commit in one transaction, and a relay publishes them to a Redis Stream.</li>
+            <li>Idempotent ingestion and workers, so duplicate requests and redelivered messages are handled safely.</li>
+            <li>Retries, then a dead-letter stream with an admin replay endpoint, plus per-client rate limiting with Redis counters.</li>
+            <li>Load test: 50 requests per second with 0% errors and p95 under 75 ms. Tuning batch size and polling raised worker throughput from about 8 to about 30 to 40 events per second.</li>
+            <li>Outage test: with MySQL unreachable for about 37 seconds, 0 of 1,201 requests failed (24% failed before the intake buffer was added) and every event was processed after recovery.</li>
+          </ul>
+          <p class="links"><a href="https://github.com/Vinay2688/fault-tolerant-event-processor">View code on GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
           <h3>RetailAI</h3>
           <p class="when">April 2026</p>
           <p class="stack">Python, Flask, Azure App Service, Azure SQL, scikit-learn, Chart.js</p>
@@ -119,7 +144,6 @@
             <li>Integrated a prebuilt GAN-based video generation model into the pipeline.</li>
             <li>Co-authored a peer-reviewed paper: <em>Text-To-Video Conversion of PIB Press Releases Using Generative Adversarial Networks</em>, IJEIMS, December 2024.</li>
           </ul>
-          <!-- <p class="links"><a href="https://github.com/Vinay2688">Replace with the PIB repo URL if public View on GitHub</a></p> -->
         </div>
       </article>
 
@@ -179,14 +203,14 @@
       <h2>Skills</h2>
       <dl class="skills">
         <div><dt>Languages</dt><dd>Python, Java, C, C++, JavaScript, TypeScript, SQL</dd></div>
-        <div><dt>CS Fundamentals</dt><dd>Data structures, algorithms, object-oriented programming, software design, software development lifecycle, software development</dd></div>
+        <div><dt>CS Fundamentals</dt><dd>Data structures, algorithms, object-oriented programming, software design, software development lifecycle</dd></div>
         <div><dt>Cloud &amp; Infrastructure</dt><dd>Microsoft Azure App Service, Azure SQL, AWS EC2, GCP, Docker, Kubernetes</dd></div>
-        <div><dt>Backend &amp; Web</dt><dd>Flask, Spring Boot, React, Streamlit, REST APIs, database schema design</dd></div>
-        <div><dt>Databases &amp; Version Control</dt><dd>SQL, MySQL, MySQL Workbench, Azure SQL, Git, CI/CD, GitHub Actions, Data Management</dd></div>
+        <div><dt>Backend &amp; Web</dt><dd>Flask, Spring Boot, Spring Data JPA, React, Streamlit, REST APIs, database schema design</dd></div>
+        <div><dt>Databases &amp; Version Control</dt><dd>SQL, MySQL, MySQL Workbench, Redis, Git, CI/CD, GitHub Actions, Data Management</dd></div>
         <div><dt>Systems</dt><dd>Linux, networking fundamentals and protocols</dd></div>
         <div><dt>Machine Learning &amp; AI</dt><dd>Machine learning, deep learning, GAN-based generative models, TensorFlow, PyTorch, scikit-learn, RAG, FAISS, Sentence Transformers, embeddings-based similarity, LLM integration, Google Gemini, NLP, computer vision</dd></div>
         <div><dt>AI Coding Tools &amp; Process</dt><dd>Claude, GitHub Copilot, Agile, Scrum</dd></div>
-        <div><dt>Tools</dt><dd>Git, VS Code, Streamlit, PyAutoGUI, Pandas, NumPy, OpenCV, MediaPipe, MoviePy, FFmpeg, Chart.js</dd></div>
+        <div><dt>Tools</dt><dd>Git, VS Code, Docker Compose, k6, Streamlit, PyAutoGUI, Pandas, NumPy, OpenCV, MediaPipe, MoviePy, FFmpeg, Chart.js</dd></div>
       </dl>
       <p class="certs">Certifications: ML in Python (Cognitive Class), JavaScript Essentials (Cisco), Java Programming Fundamentals and Data Structures (Infosys), Problem Solving (HackerRank), Python (Kaggle).</p>
     </section>
